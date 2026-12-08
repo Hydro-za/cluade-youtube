@@ -1,8 +1,6 @@
 {
-  "assets": [
-    {"id": "procedural_demo_character", "type": "procedural", "path": "generated_by_blender/build_demo.py", "licence": "original procedural starter"},
-    {"id": "procedural_school_set", "type": "procedural", "path": "generated_by_blender/build_demo.py", "licence": "original procedural starter"}
-  ],
+  "assets": [],
   "required_external_assets": [],
-  "licence_policy": "Record creator, source URL, licence, attribution, and commercial-use permission for every external asset."
+  "licence_record_fields": ["asset_id", "filename", "creator", "source_url", "licence_name", "licence_url", "attribution_required", "commercial_use_allowed", "modification_allowed", "redistribution_allowed"],
+  "policy": "Do not commit or redistribute third-party assets unless the licence explicitly permits it."
 }
