@@ -1,0 +1,20 @@
+{
+  "title": "The Student Nobody Believed",
+  "target_duration_seconds": 30,
+  "fps": 24,
+  "aspect_ratio": "9:16",
+  "logline": "A student is mocked for arriving at school in worn clothes, until a visitor reveals the truth about his family.",
+  "hook": "Everyone laughed when he walked through the school gates. Then a black car stopped outside.",
+  "characters": [
+    {"character_id": "student_01", "display_name": "Kai", "role": "main student", "emotions": ["sad", "nervous", "confident"]},
+    {"character_id": "bully_01", "display_name": "Bully", "role": "antagonist", "emotions": ["smug", "shocked"]}
+  ],
+  "shots": [
+    {"shot_id": "S01", "duration_seconds": 5, "action": "Kai walks toward school while students stare", "camera": "low medium tracking shot"},
+    {"shot_id": "S02", "duration_seconds": 5, "action": "Bully points and laughs; Kai looks down", "camera": "over-the-shoulder"},
+    {"shot_id": "S03", "duration_seconds": 5, "action": "A black car pulls up outside the school", "camera": "wide reveal"},
+    {"shot_id": "S04", "duration_seconds": 5, "action": "A suited visitor greets Kai respectfully", "camera": "slow push-in"},
+    {"shot_id": "S05", "duration_seconds": 5, "action": "Bully's smile disappears as the crowd turns", "camera": "reaction close-up"},
+    {"shot_id": "S06", "duration_seconds": 5, "action": "Kai walks forward with confidence", "camera": "hero tracking shot"}
+  ]
+}
