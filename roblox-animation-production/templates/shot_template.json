@@ -1,0 +1,10 @@
+{
+  "shot_id": "S01",
+  "duration_seconds": 4,
+  "location_id": "school_hall",
+  "characters": [{"character_id": "student_01", "action": "looks down", "emotion": "sad"}],
+  "camera": {"framing": "medium", "movement": "slow_push_in", "lens_mm": 50},
+  "lighting": "soft_overcast",
+  "dialogue": [],
+  "sound_cues": []
+}
