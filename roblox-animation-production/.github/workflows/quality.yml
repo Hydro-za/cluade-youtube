@@ -1,0 +1,25 @@
+name: Pipeline source checks
+on:
+  push:
+    paths:
+      - 'roblox-animation-production/**'
+  pull_request:
+    paths:
+      - 'roblox-animation-production/**'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: roblox-animation-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate story
+        run: python tools/validate_project.py examples/demo_story.json
+      - name: Validate asset sources
+        run: python tools/validate_assets.py
