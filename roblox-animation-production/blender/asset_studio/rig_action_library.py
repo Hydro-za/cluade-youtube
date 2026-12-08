@@ -9,6 +9,7 @@ def animate_rig(rig, action="idle", start=1, end=24, distance=0.0):
     missing=[n for n in required if n not in pb]
     if missing: raise ValueError("Rig missing bones: "+", ".join(missing))
     scene=bpy.context.scene
+    initial_location=rig.location.copy()
     scene.frame_set(start)
     for f in range(start,end+1):
         t=(f-start)/max(1,end-start)*2*math.pi
@@ -21,10 +22,10 @@ def animate_rig(rig, action="idle", start=1, end=24, distance=0.0):
                 pb["upper_arm."+side].rotation_euler.x=amp*math.sin(t*rate+ (math.pi if sign<0 else 0))
                 pb["thigh."+side].rotation_euler.x=-amp*math.sin(t*rate+ (math.pi if sign<0 else 0))
             pb["spine"].location.z=.035*abs(math.sin(t*rate))
-            rig.location.x=distance*phase
+            rig.location.x=initial_location.x+distance*phase
         elif action=="jump":
             lift=math.sin(math.pi*phase)
-            rig.location.z=1.15*lift
+            rig.location=initial_location.copy(); rig.location.z=initial_location.z+1.15*lift
             pb["upper_arm.L"].rotation_euler.x=-1.25
             pb["upper_arm.R"].rotation_euler.x=-1.25
             pb["thigh.L"].rotation_euler.x=.35
@@ -36,10 +37,10 @@ def animate_rig(rig, action="idle", start=1, end=24, distance=0.0):
         elif action=="celebrate":
             pb["upper_arm.L"].rotation_euler.x=math.pi
             pb["upper_arm.R"].rotation_euler.x=math.pi
-            rig.location.z=.10*abs(math.sin(t*2))
+            rig.location=initial_location.copy(); rig.location.z=initial_location.z+.10*abs(math.sin(t*2))
         elif action=="fall":
             pb["spine"].rotation_euler.y=1.35*math.sin(math.pi*phase)
-            rig.location.z=-.35*math.sin(math.pi*phase)
+            rig.location=initial_location.copy(); rig.location.z=initial_location.z-.35*math.sin(math.pi*phase)
         elif action=="react":
             pb["head"].rotation_euler.x=-.20*math.sin(math.pi*phase)
             pb["upper_arm.L"].rotation_euler.x=-.85*math.sin(math.pi*phase)
