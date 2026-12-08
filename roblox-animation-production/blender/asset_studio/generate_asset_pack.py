@@ -53,6 +53,7 @@ def move_to(o, c):
     c.objects.link(o)
 
 def make_character(name, x, outfit_rgb, skin_rgb, hair_rgb, face="smile", accessory="cap"):
+    before = set(bpy.data.objects)
     c = collection("CHAR_" + name)
     cloth=material(name+"_Fabric",outfit_rgb); skin=material(name+"_Skin",skin_rgb)
     hair=material(name+"_Hair",hair_rgb); dark=material(name+"_FaceInk",(0.035,0.025,0.03))
@@ -97,8 +98,9 @@ def make_character(name, x, outfit_rgb, skin_rgb, hair_rgb, face="smile", access
         for dx in (-.36,.36): bevel_cube(name+"_EarCup",(x+dx,-.01,2.55),(.14,.22,.25),dark,.04)
     elif accessory=="chain":
         sphere(name+"_ChainPendant",(x,-.27,1.43),(.10,.035,.13),metal)
-    for o in list(c.objects):
-        o.location.x += 0 if o.name.startswith(name) else 0
+    # Every object created for this character belongs to its collection (including face details and accessories).
+    for o in (set(bpy.data.objects) - before):
+        move_to(o, c)
     return c
 
 def make_environment(name, style, x_offset):
