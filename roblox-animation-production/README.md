@@ -1,18 +1,26 @@
-# Roblox Animation Production Repo
+# Roblox Animation Production Studio
 
-A lightweight starter repository for cinematic Roblox-style story Shorts using Claude + Blender. It includes a procedural demo scene, simple block-character builder, face/emotion helpers, basic keyframe motion, RTX 2060-friendly render settings, story templates, and a Claude Skill instruction file.
+A modular local-first toolkit for original Roblox-inspired cinematic YouTube Shorts using Claude and Blender.
 
 ## Quick start
-1. Install Blender 4.x and extract this repository.
-2. Open Blender → Scripting workspace → open `blender/build_demo.py` → Run Script.
-3. Press F12 for a still preview or choose Render → Render Animation.
-4. Install FFmpeg for final audio/video assembly (see `docs/audio_and_export.md`).
+1. Install Blender 4.2+ and FFmpeg.
+2. Clone or download this repository.
+3. Open Blender > Scripting and run `blender/pipeline/build_project.py`.
+4. Run `blender/pipeline/render_shots.py` to render the configured timeline.
+5. Assemble the image sequence and optional audio with `tools/assemble_video.py`.
 
-## What this is / isn't
-This is a working starter pipeline, not a finished one-click AI video generator. It creates simple procedural placeholder characters and a school set. It does not bundle third-party character models, 28 face image files, a trained motion model, TTS voices, or a sound library. Replace placeholders with assets whose licences permit your intended use.
+## Hardware profile
+Default preview target: RTX 2060-class GPU, Eevee, 720x1280, 24 fps, compressed textures and short shot renders. Reduce resolution, shadows and texture sizes if memory is tight.
 
-## RTX 2060 defaults
-Use Eevee, 720×1280 preview, 24 fps, short shot-based renders, and modest textures. Your GPU's VRAM varies by model. If memory is tight, lower resolution, texture sizes, shadow quality, and scene complexity.
+## Project structure
+- `claude/SKILL.md`: story director, storyboard, Blender and QA workflow.
+- `blender/`: scene, character, camera, lighting, animation and render scripts.
+- `templates/`: story, character, shot and asset manifests.
+- `docs/`: installation, workflow, asset licensing, quality and limitations.
+- `tools/`: FFmpeg assembly and project validation utilities.
+- `examples/`: sample story.
 
-## Claude
-Upload `claude/SKILL.md` as a custom Skill or add it to a Claude Project. Claude.ai does not automatically control Blender on your PC; run generated scripts in Blender or configure a separate local execution bridge.
+## Important limits
+This repo contains original scripts, templates and procedural placeholders. It does not bundle commercial character packs, copyrighted face decals, third-party animation libraries, voices, music or sound effects. Source those separately and record licences. Procedural characters are starter assets, not official Roblox avatars. Test scripts in your Blender version.
+
+Claude Skills do not independently control a local Blender installation. Blender and FFmpeg must run locally, or through a separately configured local automation bridge.
