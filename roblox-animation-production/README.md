@@ -17,10 +17,10 @@ Default preview target: RTX 2060-class GPU, Eevee, 720x1280, 24 fps, compressed 
 - `blender/`: scene, character, camera, lighting, animation and render scripts.
 - `templates/`: story, character, shot and asset manifests.
 - `docs/`: installation, workflow, asset licensing, quality and limitations.
-- `tools/`: FFmpeg assembly and project validation utilities.
+- `blender/asset_studio/`: original procedural characters, environments, props and action library.\n- `tools/`: FFmpeg assembly, project validation and original WAV sound-effect generation.
 - `examples/`: sample story.
 
-## Important limits
+## Generate the original asset pack\nSee [Original Asset Pack](docs/original_asset_pack.md). Run `blender/asset_studio/generate_asset_pack.py` in Blender to create the character/environment/prop library, then run `tools/generate_audio.py` with Python to create original WAV effects.\n\n## Important limits
 This repo contains original scripts, templates and procedural placeholders. It does not bundle commercial character packs, copyrighted face decals, third-party animation libraries, voices, music or sound effects. Source those separately and record licences. Procedural characters are starter assets, not official Roblox avatars. Test scripts in your Blender version.
 
 Claude Skills do not independently control a local Blender installation. Blender and FFmpeg must run locally, or through a separately configured local automation bridge.
