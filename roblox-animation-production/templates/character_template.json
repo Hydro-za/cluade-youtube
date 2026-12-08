@@ -1,0 +1,14 @@
+{
+  "character_id": "student_01",
+  "display_name": "Kai",
+  "body_style": "stylised_blocky",
+  "scale": 1.0,
+  "skin_material": "warm_medium",
+  "hair_asset": "hair_short_01",
+  "outfit_asset": "outfit_school_01",
+  "face_asset": "face_neutral_01",
+  "accessories": [],
+  "voice": {"profile": "young_male", "delivery": "natural"},
+  "emotions": ["neutral", "happy", "sad", "angry", "surprised", "scared"],
+  "continuity_notes": "Keep hair, outfit, accessories and body scale identical across shots."
+}
