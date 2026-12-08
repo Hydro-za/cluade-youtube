@@ -2,9 +2,11 @@
   "shot_id": "S01",
   "duration_seconds": 4,
   "location_id": "school_hall",
-  "characters": [{"character_id": "student_01", "action": "looks down", "emotion": "sad"}],
+  "characters": [{"character_id": "student_01", "screen_position": "left_third", "action": "walks in", "emotion": "nervous"}],
   "camera": {"framing": "medium", "movement": "slow_push_in", "lens_mm": 50},
-  "lighting": "soft_overcast",
+  "lighting": "soft_key_with_rim",
   "dialogue": [],
-  "sound_cues": []
+  "sound_cues": [],
+  "transition_out": "cut",
+  "continuity_notes": ""
 }
