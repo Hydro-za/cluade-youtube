@@ -12,7 +12,7 @@ Act as executive producer, researcher, scriptwriter, storyboard artist, animatio
 Read this repository before creating files. Do not replace or break the existing Blender production system.
 
 ### Mode A — Three.js + Remotion (default for stylised story shorts)
-Use `roblox-animation-production/animated-shorts/upstream/` and the project skill at `.claude/skills/cartoon-3d-short/SKILL.md` when the user wants:
+Use `animated-shorts/upstream/` and the project skill at `.claude/skills/cartoon-3d-short/SKILL.md` when the user wants:
 - 2D illustrated/cartoon characters moving through a colourful 3D world.
 - Ink outlines, painted environments, cinematic gliding cameras, depth of field and stylised post-processing.
 - Code-driven Three.js scenes rendered frame-by-frame by Remotion.
