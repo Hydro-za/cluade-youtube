@@ -92,7 +92,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{a.font},{92 if a.words else 82},&H00FFFFFF,&H00FFFFFF,&H00140B0B,&H64000000,0,0,0,0,100,100,1,0,1,7,3,5,90,90,0,1
+Style: Cap,{a.font},{92 if a.words else 82},&H00FFFFFF,&H00FFFFFF,&H00140B0B,&H64000000,0,0,0,0,100,100,1,0,1,9,4,5,90,90,0,1
 Style: Counter,{a.font},150,&H003FD2FF,&H003FD2FF,&H00140B0B,&H64000000,0,0,0,0,100,100,2,0,1,9,4,5,90,90,0,1
 Style: Label,{a.font},54,&H00FFFFFF,&H00FFFFFF,&H00140B0B,&H64000000,0,0,0,0,100,100,6,0,1,5,2,5,90,90,0,1
 
