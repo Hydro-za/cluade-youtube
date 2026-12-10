@@ -4,6 +4,10 @@ Turns a script and a voiceover into a finished vertical YouTube Short (1080x1920
 flat 2D cut-out characters inside detailed 3D Blender sets, with ink outlines, volumetric light, phrase captions,
 sound effects and a loudness-normalised mix.
 
+**Next videos** move to three.js + Remotion (minutes to render instead of hours) with simpler, more expressive
+RicksClips-style characters; Blender stays for look tests and props. The plan is in the "Next videos" section of
+`.claude/skills/blender-shorts/SKILL.md`.
+
 ## Make a video
 1. Put `script.txt` (narration) and `voice.wav` in `videos/<slug>/`.
 2. `python pipeline/run.py videos/<slug>`: word timing; it then asks for `videos/<slug>/storyboard.json`

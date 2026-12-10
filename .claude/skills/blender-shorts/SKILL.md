@@ -1,6 +1,6 @@
 ---
 name: blender-shorts
-description: Make a vertical (1080x1920) animated YouTube Short in this project's Blender pipeline. 2D cut-out characters in textured 3D Blender sets with ink lines, light shafts and depth of field, word-by-word captions, and a mixed, loudness-normalised MP4. Built to match the reference look studied in refs/cluade-youtube. Use whenever the owner asks for a new short/video/episode here, gives a script or voiceover, or says "make videos/<name>". Not the older three.js "cartoon-3d-short" bridge-video skill; this project uses Blender.
+description: Make a vertical (1080x1920) animated YouTube Short in this project's Blender pipeline. 2D cut-out characters in textured 3D Blender sets with ink lines, light shafts and depth of field, word-by-word captions, and a mixed, loudness-normalised MP4. Built to match the reference look studied in refs/cluade-youtube. Use whenever the owner asks for a new short/video/episode here, gives a script or voiceover, or says "make videos/<name>". Read its "Next videos" section first: from 2026-12-10 the owner wants new videos built with three.js + Remotion (cartoon-3d-short skill) plus the upgrades listed there, with Blender for look tests and props.
 ---
 
 # blender-shorts
@@ -8,6 +8,29 @@ description: Make a vertical (1080x1920) animated YouTube Short in this project'
 Turns `script.txt` + `voice.wav` into `videos/<slug>/out/<slug>.mp4`. All stages run from one command:
 `python pipeline/run.py videos/<slug>`. It resumes from the latest finished stage and stops at a preview for review.
 Read CLAUDE.md first: the output contract and QC checklist there are binding.
+
+## Next videos: the upgrade route (owner's brief, 2026-12-10)
+Vesna (videos/vesna) was the last video made fully in Blender. The owner found the style cheap next to RicksClips,
+mostly the characters. Every next video gets these upgrades:
+- **Tools.** Blender only to test the look, model modular props (houses, trees, fences, lamps, vehicles; export glTF)
+  and try ink lines. three.js builds the world and Remotion renders it: the `cartoon-3d-short` skill
+  (~/.claude/skills/claude-animated-shorts), approach of github.com/mromidev/claude-animated-shorts. Render time drops
+  from hours (Blender, 4 GB GPU) to about 10 min. This project's CLAUDE.md output contract still wins over that skill's
+  own rules: 1080x1920, 30 fps, H.264 + AAC, -14 LUFS / -2 dBTP, captions ON, and the QA in `pipeline/tools/qa.py`.
+- **Characters (top priority), rules from the two reference videos, never their designs:** a big plain white circle
+  head (~40 % of body height) with a thick dark-navy outline; a tiny simple face sitting a little low (short stroke
+  brows, dot eyes, a small curve mouth); acting through a few swaps only: half-lidded eyes = smug, ring eyes + teeth
+  grid = shock, brow angle = mood, plus preset laughing / whistling / shocked faces; a rounded bean torso in one flat
+  colour or a simple pattern; thick stick limbs, no hands; identity from hat, bow tie, torso colour. Keep them simple.
+  Motion has physics: bouncy steps that build, squash on landing, anticipation before a reaction.
+- **Premium look:** hand-drawn ink outlines, lens blur / depth of field, smooth eased camera glides plus fast cuts
+  (1-3 s), tuned shadow colours and a warm saturated grade.
+- **World:** a colourful, painterly stylised 3D place built from modular props, soft light, crowds as small repeated cards.
+- **Captions:** the reference uses 1-2 words at a time (white heavy sans, black outline, centred about 70 % down);
+  Vesna used phrases. Ask the owner which before building.
+- **Format:** 30 fps, about 45 s.
+- **First step:** a short character + style test clip (one character walking with bounce, 3-4 expressions, a small
+  street with ink and blur) shown to the owner before any full video.
 
 ## Before anything: read the look rules
 Read the measured specs in `refs/cluade-youtube/claude-animated-shorts/animated-shorts/upstream/references/`:
@@ -69,6 +92,13 @@ numbers from it, not designs. CLAUDE.md wins over the reports (captions are on).
 - Scanned kits contain loose parts and every LOD: load one `part` at one `lod`, or render time explodes.
 - Objects that build.py should not parent to a set root need `o["unparented"] = True`.
 - Clouds or props in front of a camera path: exclude the camera's corridor when scattering.
+- Render crawl (explosion frames 100 s): two Blender jobs overflowed the 4 GB GPU. Keep `RENDER_JOBS=1` (now the
+  default); time settings with `pipeline/tools/bench_render.py` before changing them.
+- Volumes (fog, fireballs) are the GPU cost; coarser volume tiles saved only about 10 %.
+- A contact sheet can catch a caption mid fade-in and make it look faint: check the frame itself before "fixing" it.
+- Captions on white clouds or snow need a thick outline: Cap style outline 9, shadow 4.
+- `run.py` hashes every file in `pipeline/blender/`: editing one mid-render makes the next run delete all frames.
+  Change render settings for a running video by saving them into `work/scene.blend` instead.
 
 ## Stage files (for fixing a single stage)
 | stage | tool | output |
