@@ -1,0 +1,37 @@
+{
+  "title": "10-second test: the diamond salters",
+  "seed": 7,
+  "emphasis": ["swore", "there"],
+  "set": {"type": "mine", "key": [-1.4, 3.6, 2.3], "shafts": [[-0.2, 7.0], [0.6, 13.0]], "cart_y": 9.4},
+  "cast": [
+    {"id": "A", "rig": "prospector", "height": 1.72, "hold": {"arm_L": "sack"}},
+    {"id": "B", "rig": "prospector", "height": 1.66, "hue": 0.83}
+  ],
+  "actions": [
+    {"type": "walk", "who": "A", "x": -0.55, "from": 11.5, "to": 5.4, "start": 0, "end": "swore-4"},
+    {"type": "walk", "who": "B", "x": 0.25, "from": 12.3, "to": 6.1, "start": 0, "end": "swore+2", "phase": 1.3},
+    {"type": "pose", "who": "A", "bone": "arm_L", "keys": [[0, -12]]},
+    {"type": "blinks", "who": "A", "at": [52, 118, 196]},
+    {"type": "blinks", "who": "B", "at": [70, 150, 228, 262]},
+    {"type": "expression", "who": "A", "at": "put-2", "expr": "smirk"},
+    {"type": "pose", "who": "A", "bone": "arm_R",
+     "keys": [["because-2", 0], ["because+8", -150], ["because+12", -160], ["because+16", -95], ["because+26", -20]]},
+    {"type": "scatter", "name": "gems", "rig_of": "A", "part": "gem", "count": 22, "x": [-1.0, 0.2], "y": [3.6, 4.9], "scale": [1.3, 2.0]},
+    {"type": "sparkles", "on": "gems", "rig_of": "A", "count": 14,
+     "cues": ["covered", "covered+8", "it-3", "it+4", "it+12", "because+20"]},
+    {"type": "toss", "who": "A", "bone": "arm_R", "part": "gem", "start": "because-2", "release": "because+13",
+     "land_at": "because+30", "land": [-0.2, 4.2, 0.02]},
+    {"type": "sfx", "at": "because+6", "sfx": "whoosh"},
+    {"type": "sfx", "at": "because+30", "sfx": "tink"},
+    {"type": "sfx", "at": "covered", "sfx": "shimmer"}
+  ],
+  "camera": [
+    {"at": 0, "loc": [1.0, -0.6, 1.05], "look": [-0.1, 9.0, 1.3], "lens": 24, "fstop": 2.8, "ink_far": 30},
+    {"at": "swore-16", "loc": [0.8, 1.2, 1.12], "look": [-0.15, 7.5, 1.25], "lens": 25, "fstop": 2.8, "ink_far": 30},
+    {"at": "swore", "loc": [0.75, 1.5, 1.0], "look": [-0.3, 6.0, 1.0], "lens": 26, "fstop": 2.8, "ink_far": 30},
+    {"at": "covered-2", "loc": [0.1, 2.6, 0.5], "look": [-0.4, 4.3, 0.0], "lens": 46, "fstop": 1.8, "ink_far": 3.0},
+    {"at": "because-6", "loc": [0.05, 2.95, 0.46], "look": [-0.4, 4.3, 0.0], "lens": 50, "fstop": 1.8, "ink_far": 3.0},
+    {"at": "because+18", "loc": [0.25, 3.2, 1.25], "look": [-0.45, 5.4, 1.45], "lens": 38, "fstop": 2.0, "ink_far": 3.5},
+    {"at": "end", "loc": [0.22, 3.45, 1.28], "look": [-0.5, 5.4, 1.47], "lens": 40, "fstop": 2.0, "ink_far": 3.5}
+  ]
+}

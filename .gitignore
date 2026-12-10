@@ -1,0 +1,14 @@
+# private study material: never publish
+refs/
+# downloaded CC0 assets: re-download with pipeline tools (large)
+assets/models/
+assets/textures/
+# per-video build products
+videos/*/work/
+videos/*/frames/
+videos/*/out/
+videos/*/qa/
+__pycache__/
+*.blend1
+# ElevenLabs voice takes: licence depends on the plan, keep them out of the public repo
+videos/*/voice.wav

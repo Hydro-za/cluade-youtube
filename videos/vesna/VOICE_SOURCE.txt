@@ -1,0 +1,1 @@
+voice.wav = ElevenLabs 'Brian' take (Downloads/ElevenLabs_2026-12-09T18_14_40_...mp3), sped up 1.3x with atempo, owner's choice 2026-12-09

@@ -1,0 +1,82 @@
+---
+name: blender-shorts
+description: Make a vertical (1080x1920) animated YouTube Short in this project's Blender pipeline. 2D cut-out characters in textured 3D Blender sets with ink lines, light shafts and depth of field, word-by-word captions, and a mixed, loudness-normalised MP4. Built to match the reference look studied in refs/cluade-youtube. Use whenever the owner asks for a new short/video/episode here, gives a script or voiceover, or says "make videos/<name>". Not the older three.js "cartoon-3d-short" bridge-video skill; this project uses Blender.
+---
+
+# blender-shorts
+
+Turns `script.txt` + `voice.wav` into `videos/<slug>/out/<slug>.mp4`. All stages run from one command:
+`python pipeline/run.py videos/<slug>`. It resumes from the latest finished stage and stops at a preview for review.
+Read CLAUDE.md first: the output contract and QC checklist there are binding.
+
+## Before anything: read the look rules
+Read the measured specs in `refs/cluade-youtube/claude-animated-shorts/animated-shorts/upstream/references/`:
+`STYLE_BIBLE.md`, then the `reports/` you need (characters, lighting, grade, depth, motion, outlines). If `refs/` is
+missing, clone it: `git clone --depth 1 -b feature/universal-animation-studio https://github.com/Hydro-za/cluade-youtube.git refs/cluade-youtube`.
+That material is private study only: never upload, publish or copy his characters, props or shots. Take rules and
+numbers from it, not designs. CLAUDE.md wins over the reports (captions are on).
+
+## Steps
+1. **Inputs.** `videos/<slug>/script.txt` (narration, never rewrite it unless asked) and `voice.wav`.
+   No voiceover yet: offer the placeholder `powershell -File pipeline/tools/tts_placeholder.ps1 script.txt voice.wav 3`
+   and say plainly that it is a placeholder.
+   Fact-check the script's claims and flag anything doubtful to the owner before building.
+2. **Timing.** Run `python pipeline/run.py videos/<slug>` once; it writes `work/words.json` and stops asking for a
+   storyboard. Read the word times.
+3. **Storyboard.** Write `videos/<slug>/storyboard.json` (field reference: `docs/STORYBOARD.md`; example:
+   `videos/test10/storyboard.json`). Rules:
+   - Illustrate every sentence literally; key the actions to words (`"because+6"`), not to raw frames.
+   - Camera: holds with slow push, eased glides of 20+ frames, close-ups with shallow DOF and short `ink_far`.
+   - Leave a caption band free: captions go to the first free band of 70 %, 28 %, 50 % of frame height; keep
+     characters out of at least one of them per shot.
+   - Characters: reuse `assets/characters/<rig>` (use `hue` for variety). The owner's own design goes in a new rig
+     folder (see docs/CHARACTERS.md); a new drawn character is a new `pipeline/characters/draw_<name>.py`.
+   - Sets: use an existing `pipeline/blender/sets/<type>.py`. A new location means a new set module with the same
+     `build(rnd, options)` shape, built from PBR textures in `assets/textures` (CC0 Poly Haven; ask before
+     downloading new ones) with the "painted" push (`lib.pbr` tint/sat/bright), warm key, violet fill, cold shafts as
+     volume cones, thin global fog.
+4. **Preview.** Run `python pipeline/run.py videos/<slug>`; it builds the scene and renders a storyboard sheet,
+   three stills per shot with the narration, to `work/storyboard.jpg`. Optional: `--draft` renders the whole video at
+   half size (`out/<slug>_draft.mp4`) to judge motion, cuts and captions. Look at it yourself first and compare it with the reference sheets in `refs/.../references/sheets/`:
+   faces near white, saturated, warm/cool contrast, ink on the set, nothing important cropped, caption band free.
+   Fix the storyboard and re-run until it holds up, then show the owner the sheet and wait for their OK.
+5. **Full run.** After the owner approves: `python pipeline/run.py videos/<slug> --approve`. Rendering takes about
+   4 s per frame end to end (measured 2026-12-09: 279 frames in 19 min; a 45 s video is about 1.5 h). Run it in the background; it resumes if stopped.
+   Then captions, audio mix, encode and QA run on their own.
+6. **Deliver.** Read `videos/<slug>/qa/report.json` and look at `qa/sheet.jpg`. Report any FAIL or WARN honestly;
+   never say a check passed unless the report says so. Send the MP4 and the sheet.
+
+## Quality bar (the owner's notes, learned on videos/vesna)
+- **Every second needs a purposeful picture**; no empty sky or blank walls. Open on motion (a chase shot), end on a
+  memorable reveal, not a repeat.
+- **Poses must be true to the story**: after a crash the survivor lies pinned (`lie`), the rescuer kneels (`squat`).
+- **Walks**: legs swing toward and away from the camera with knees (thigh + shin parts), never a side-to-side scissor.
+- **Environments**: rich and detailed over many simple shapes. Use scanned CC0 models (`lib.asset`, Poly Haven,
+  ask before downloading, state file, source and size) and build hero props by hand with real parts (a wreck shows
+  ring frames, stringers, torn skin, insulation, cables, seats). Golden-hour look: low warm sun, deep blue sky,
+  saturated colour, hard shadows, dense ground detail.
+- **Explosions**: a volumetric `blast` with debris and sparks, never a flat starburst card.
+- Captions: short phrases, white with a dark outline, yellow on numbers and key words, kept off faces.
+- Check each fix with 2-6 test frames (`render.py <out> f1,f2 --pct 50 --samples 8`) before rebuilding everything.
+
+## Pitfalls already hit
+- Black blob in a shot: the camera's `clip_end` was shorter than the distance to the sky dome (now 2000 m).
+- Distant objects too dark: area lights fall off with distance; use follow lights (COPY_LOCATION, mark `"unparented"`).
+- Blender crash "Malloc returns null ... Freestyle": scanned meshes in the ink view layer. Keep them in `SCAN`.
+- Scanned kits contain loose parts and every LOD: load one `part` at one `lod`, or render time explodes.
+- Objects that build.py should not parent to a set root need `o["unparented"] = True`.
+- Clouds or props in front of a camera path: exclude the camera's corridor when scattering.
+
+## Stage files (for fixing a single stage)
+| stage | tool | output |
+|---|---|---|
+| timing | `pipeline/tools/timing.py` | `work/words.json` |
+| scene | `pipeline/blender/build.py` (+ `lib.py`, `sets/*.py`) | `work/scene.blend`, `work/meta.json` |
+| render | `pipeline/blender/render.py` | `frames/####.png` |
+| captions | `pipeline/tools/captions.py` | `work/captions.ass` |
+| audio | `pipeline/tools/audio.py` | `work/mix.wav` (-14 LUFS, -2 dBTP, 48 kHz) |
+| encode | `pipeline/tools/encode.py` | `out/<slug>.mp4` |
+| qa | `pipeline/tools/qa.py` | `qa/report.json`, `qa/sheet.jpg` |
+| storyboard sheet | `pipeline/tools/storyboard_sheet.py` | `work/storyboard.jpg`, `work/shotlist.md` |
+Blender lives at `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (not on PATH; set `BLENDER` to override).
+Changing storyboard.json invalidates the frames (run.py clears them); changing only `emphasis` does not.
