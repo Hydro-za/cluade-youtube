@@ -41,7 +41,10 @@ numbers from it, not designs. CLAUDE.md wins over the reports (captions are on).
    faces near white, saturated, warm/cool contrast, ink on the set, nothing important cropped, caption band free.
    Fix the storyboard and re-run until it holds up, then show the owner the sheet and wait for their OK.
 5. **Full run.** After the owner approves: `python pipeline/run.py videos/<slug> --approve`. Rendering takes about
-   4 s per frame end to end (measured 2026-12-09: 279 frames in 19 min; a 45 s video is about 1.5 h). Run it in the background; it resumes if stopped.
+   12-16 s per frame with scanned forests and volumes (Vesna, 2026-12-10: 1266 frames, about 4 h in total). Run it in the
+   background; it resumes if stopped. Keep one Blender job (`RENDER_JOBS=1`, the default): two jobs overflow a 4 GB GPU
+   and an explosion frame took 100 s instead of 15 s. Coarser volume tiles saved only about 10% (measured with
+   `pipeline/tools/bench_render.py`, which times and compares settings on a few frames).
    Then captions, audio mix, encode and QA run on their own.
 6. **Deliver.** Read `videos/<slug>/qa/report.json` and look at `qa/sheet.jpg`. Report any FAIL or WARN honestly;
    never say a check passed unless the report says so. Send the MP4 and the sheet.

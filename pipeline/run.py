@@ -99,7 +99,7 @@ def main():
             if not (os.path.exists(did) and open(did).read() == scene_id):
                 for p in glob.glob(os.path.join(dfr, "*.png")): os.remove(p)
                 os.makedirs(dfr, exist_ok=True); open(did, "w").write(scene_id)
-            jobs = int(os.environ.get("RENDER_JOBS", "2"))
+            jobs = int(os.environ.get("RENDER_JOBS", "1"))   # 2 jobs on a 4 GB GPU overflow VRAM: explosion frames 100 s vs 15 s alone (2026-12-10)
             procs = [subprocess.Popen([BLENDER, "-b", scene, "--python", "pipeline/blender/render.py", "--", dfr, "--pct", "50", "--samples", "8", "--job", f"{k}/{jobs}"],
                                       cwd=ROOT, stdout=subprocess.DEVNULL if k else None) for k in range(jobs)]
             if any([p.wait() for p in procs]): sys.exit("draft render stopped early; run again to resume")
@@ -116,7 +116,7 @@ def main():
     print("[4/8] render")
     if len(glob.glob(os.path.join(frames, "*.png"))) < n:
         # two Blender processes: one renders on the GPU while the other draws its ink lines on the CPU (~1.3x)
-        jobs = int(os.environ.get("RENDER_JOBS", "2"))
+        jobs = int(os.environ.get("RENDER_JOBS", "1"))   # 2 jobs on a 4 GB GPU overflow VRAM: explosion frames 100 s vs 15 s alone (2026-12-10)
         procs = [subprocess.Popen([BLENDER, "-b", scene, "--python", "pipeline/blender/render.py", "--", frames, "--job", f"{k}/{jobs}"],
                                   cwd=ROOT, stdout=subprocess.DEVNULL if k else None) for k in range(jobs)]
         if any([p.wait() for p in procs]) or len(glob.glob(os.path.join(frames, "*.png"))) < n:
