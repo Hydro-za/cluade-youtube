@@ -12,7 +12,7 @@ Read CLAUDE.md first: the output contract and QC checklist there are binding.
 ## Next videos: the upgrade route (owner's brief, 2026-12-10)
 Vesna (videos/vesna) was the last video made fully in Blender. The owner found the style cheap next to RicksClips,
 mostly the characters. Every next video gets these upgrades:
-- **Tools.** Blender only to test the look, model modular props (houses, trees, fences, lamps, vehicles; export glTF)
+- **Tools** (all allowed, plus Node, ffmpeg, Python; ask before others). Blender to test the look, model modular props (houses, trees, fences, lamps, vehicles; export glTF)
   and try ink lines. three.js builds the world and Remotion renders it: the `cartoon-3d-short` skill
   (~/.claude/skills/claude-animated-shorts), approach of github.com/mromidev/claude-animated-shorts. Render time drops
   from hours (Blender, 4 GB GPU) to about 10 min. This project's CLAUDE.md output contract still wins over that skill's
@@ -23,8 +23,8 @@ mostly the characters. Every next video gets these upgrades:
   grid = shock, brow angle = mood, plus preset laughing / whistling / shocked faces; a rounded bean torso in one flat
   colour or a simple pattern; thick stick limbs, no hands; identity from hat, bow tie, torso colour. Keep them simple.
   Motion has physics: bouncy steps that build, squash on landing, anticipation before a reaction.
-- **Premium look:** hand-drawn ink outlines, lens blur / depth of field, smooth eased camera glides plus fast cuts
-  (1-3 s), tuned shadow colours and a warm saturated grade.
+- **Premium look:** hand-drawn ink outlines, lens blur / depth of field, smooth eased camera glides over frames instead of
+  abrupt cuts, tuned shadow colours and a warm saturated grade.
 - **World:** a colourful, painterly stylised 3D place built from modular props, soft light, crowds as small repeated cards.
 - **Captions:** the reference uses 1-2 words at a time (white heavy sans, black outline, centred about 70 % down);
   Vesna used phrases. Ask the owner which before building.
